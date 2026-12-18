@@ -44,6 +44,12 @@ describe('Confusion Matrix', () => {
     }).toThrow(/matrix and labels should have the same length/);
   });
 
+  it('rejects a non-square matrix even when the first row has the right length', () => {
+    expect(() => new ConfusionMatrix([[1, 0], [0]], ['a', 'b'])).toThrow(
+      /matrix must be square/,
+    );
+  });
+
   it('should throw when the given matrix is not square', () => {
     expect(() => {
       new ConfusionMatrix([[1, 2]], []);
