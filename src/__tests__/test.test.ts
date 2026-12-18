@@ -50,6 +50,18 @@ describe('Confusion Matrix', () => {
     }).toThrow(/matrix must be square/);
   });
 
+  it('rejects a short or long row after a square first row', () => {
+    for (const row of [[1], [1, 2, 3]]) {
+      expect(() => new ConfusionMatrix([[1, 0], row], [0, 1])).toThrow(
+        /matrix must be square/,
+      );
+    }
+  });
+
+  it('reports a shape error for empty input', () => {
+    expect(() => new ConfusionMatrix([], [])).toThrow(/matrix must be square/);
+  });
+
   it('should throw if trying to get the count for unexisting label', () => {
     const CM = new ConfusionMatrix(full.matrix, full.labels);
     expect(() => CM.getCount(4, 5)).toThrow(/label does not exist/);

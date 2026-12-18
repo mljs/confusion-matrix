@@ -10,7 +10,10 @@ export class ConfusionMatrix<T extends Label> {
   private labels: T[];
   private matrix: number[][];
   constructor(matrix: number[][], labels: T[]) {
-    if (matrix.length !== matrix[0].length) {
+    if (
+      matrix.length === 0 ||
+      matrix.some((row) => row.length !== matrix.length)
+    ) {
       throw new Error('Confusion matrix must be square');
     }
     if (labels.length !== matrix.length) {
